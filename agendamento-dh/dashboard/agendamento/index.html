@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Cliente - Barberflow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Barberflow</h1>
+                <p>Agende seu horário</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-links">
+                    <a class="nav-link active" onclick="switchTab('agendar')">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        Agendar
+                    </a>
+                    <a class="nav-link" onclick="switchTab('servicos')">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                        </svg>
+                        Serviços
+                    </a>
+                    <a class="nav-link" onclick="switchTab('produtos')">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        Produtos
+                    </a>
+                    <a class="nav-link" onclick="switchTab('meusAgendamentos')">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                        Meus Agendamentos
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>© 2024 Barberflow</p>
+            </div>
+        </aside>
+
+        <div class="content-wrapper">
+            <header class="mobile-header">
+                <h1>Barberflow</h1>
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </header>
+
+            <main class="main-content">
+                <section id="tabAgendar" class="tab-content">
+                    <h2>Escolha seu Serviço</h2>
+
+                    <div id="step1" class="agendamento-step">
+                        <div id="categoriaContainer"></div>
+                    </div>
+
+                    <div id="step2" class="agendamento-step hidden-step">
+                        <button class="back-btn" onclick="goToStep(1)">← Voltar</button>
+                        
+                        <div class="selected-service-info">
+                            <h3 id="selectedServiceName"></h3>
+                            <p id="selectedServicePrice"></p>
+                        </div>
+
+                        <div class="date-selection">
+                            <h3>Escolha a Data</h3>
+                            <div class="date-carousel-wrapper">
+                                <div id="dateCarousel" class="date-carousel"></div>
+                            </div>
+                            <button class="btn-calendario-completo" onclick="openCalendarioModal()">
+                                Ver Calendário Completo
+                            </button>
+                        </div>
+
+                        <div class="time-selection">
+                            <h3>Escolha o Horário</h3>
+                            <div id="horariosGrid" class="horarios-grid"></div>
+                        </div>
+                    </div>
+
+                    <div id="step3" class="agendamento-step hidden-step">
+                        <button class="back-btn" onclick="goToStep(2)">← Voltar</button>
+                        
+                        <h3>Escolha o Profissional</h3>
+                        
+                        <div class="profissionais-carousel-wrapper">
+                            <div id="profissionaisCarousel" class="profissionais-carousel"></div>
+                        </div>
+
+                        <button class="btn-primary" onclick="goToStep(4)">Continuar</button>
+                    </div>
+
+                    <div id="step4" class="agendamento-step hidden-step">
+                        <button class="back-btn" onclick="goToStep(3)">← Voltar</button>
+                        
+                        <h3>Confirme seus Dados</h3>
+                        
+                        <form id="clientForm" class="client-form">
+                            <div class="form-group">
+                                <label>Nome Completo</label>
+                                <input type="text" id="clientName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Telefone</label>
+                                <input type="tel" id="clientPhone" placeholder="(00) 00000-0000" required>
+                            </div>
+
+                            <div class="resumo-agendamento">
+                                <h4>Resumo do Agendamento</h4>
+                                <p><strong>Serviço:</strong> <span id="resumoServico"></span></p>
+                                <p><strong>Data:</strong> <span id="resumoData"></span></p>
+                                <p><strong>Horário:</strong> <span id="resumoHorario"></span></p>
+                                <p><strong>Profissional:</strong> <span id="resumoProfissional"></span></p>
+                                <p><strong>Valor:</strong> <span id="resumoValor"></span></p>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Confirmar Agendamento</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section id="tabServicos" class="tab-content hidden">
+                    <h2>Nossos Serviços</h2>
+                    <div id="servicosGrid" class="services-grid"></div>
+                </section>
+
+                <section id="tabProdutos" class="tab-content hidden">
+                    <h2>Produtos em Destaque</h2>
+                    <div id="produtosGrid" class="produtos-grid"></div>
+                </section>
+                
+                <section id="tabMeusAgendamentos" class="tab-content hidden">
+                    <h2>Meus Agendamentos</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 1.5rem;">Aqui você vê o status dos seus horários. O status é atualizado pelo nosso administrador.</p>
+                    <div id="meusAgendamentosGrid" class="services-grid">
+                        </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="calendarioModal" class="modal-calendario">
+        <div class="modal-calendario-content">
+            <button class="modal-close" onclick="closeCalendarioModal()">×</button>
+            <div class="modal-calendario-header">
+                <button class="modal-nav-btn" onclick="changeModalMonth(-1)">◀</button>
+                <h3 id="modalMonthTitle"></h3>
+                <button class="modal-nav-btn" onclick="changeModalMonth(1)">▶</button>
+            </div>
+            <div class="modal-calendario-dias">
+                <div class="modal-weekdays">
+                    <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div>
+                    <div>Qui</div><div>Sex</div><div>Sáb</div>
+                </div>
+                <div id="modalCalendarDays" class="modal-calendar-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <script>
+        // *** IMPORTANTE: SUBSTITUA ESTES DADOS PELOS SEUS REAIS CREDENCIAIS DO FIREBASE ***
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOk9pPvff2awgxKLpsTzpPnG5-OKNhNIY", // <-- Substitua pelo seu valor
+            authDomain: "nuncaesqueca-a610c.firebaseapp.com", // <-- Substitua pelo seu valor
+            projectId: "nuncaesqueca-a610c", // <-- Substitua pelo seu valor
+            storageBucket: "nuncaesqueca-a610c.firebasestorage.app",
+            messagingSenderId: "450141326925",
+            appId: "1:450141326925:web:52a0214a61f0f00d839604",
+            measurementId: "G-QZ08CRBQX0"
+        };
+        firebase.initializeApp(firebaseConfig);
+        
+      
+
+        // Variáveis globais para usar no app.js
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+
+    <script src="firebase-data.js"></script>
+    <script src="app-firebase.js.js"></script>
+</body>
+</html>

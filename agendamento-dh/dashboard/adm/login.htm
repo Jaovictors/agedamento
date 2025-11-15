@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Barberflow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo p {
+            color: #64748b;
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: #f1f5f9;
+            padding: 0.25rem;
+            border-radius: 0.75rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #334155;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.75rem;
+            font-size: 0.9375rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1.0625rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>Barberflow</h1>
+            <p>Painel Administrativo</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchTab('register')">Registrar</button>
+        </div>
+
+        <!-- Alertas -->
+        <div id="alertError" class="alert alert-error"></div>
+        <div id="alertSuccess" class="alert alert-success"></div>
+
+        <!-- TAB: LOGIN -->
+        <div id="tabLogin" class="tab-content active">
+            <form id="formLogin" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="admin@barberflow.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn" id="btnLogin">
+                    Entrar
+                </button>
+            </form>
+
+            <div class="forgot-password">
+                <a href="#" onclick="handleForgotPassword(); return false;">Esqueci minha senha</a>
+            </div>
+        </div>
+
+        <!-- TAB: REGISTRAR -->
+        <div id="tabRegister" class="tab-content">
+            <form id="formRegister" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="registerName" required placeholder="João Silva">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required placeholder="admin@barberflow.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="registerPassword" required placeholder="••••••••" minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label>Confirmar Senha</label>
+                    <input type="password" id="registerPasswordConfirm" required placeholder="••••••••" minlength="6">
+                </div>
+
+                <button type="submit" class="btn" id="btnRegister">
+                    Criar Conta
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script>
+        // SUAS CREDENCIAIS FIREBASE
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOk9pPvff2awgxKLpsTzpPnG5-OKNhNIY",
+            authDomain: "nuncaesqueca-a610c.firebaseapp.com",
+            projectId: "nuncaesqueca-a610c",
+            storageBucket: "nuncaesqueca-a610c.firebasestorage.app",
+            messagingSenderId: "450141326925",
+            appId: "1:450141326925:web:52a0214a61f0f00d839604"
+        };
+        firebase.initializeApp(firebaseConfig);
+        
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Verificar se já está logado
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                console.log('✅ Já está logado:', user.email);
+                window.location.href = 'index.html'; // Redirecionar para admin
+            }
+        });
+
+        // Trocar tabs
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+            
+            hideAlerts();
+        }
+
+        // Alertas
+        function showAlert(message, type = 'error') {
+            hideAlerts();
+            const alert = document.getElementById('alert' + type.charAt(0).toUpperCase() + type.slice(1));
+            alert.textContent = message;
+            alert.classList.add('show');
+        }
+
+        function hideAlerts() {
+            document.querySelectorAll('.alert').forEach(alert => alert.classList.remove('show'));
+        }
+
+        // LOGIN
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('btnLogin');
+            
+            btn.disabled = true;
+            btn.textContent = 'Entrando...';
+            hideAlerts();
+
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+                showAlert('Login realizado com sucesso!', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Erro no login:', error);
+                
+                let message = 'Erro ao fazer login';
+                if (error.code === 'auth/user-not-found') {
+                    message = 'Usuário não encontrado';
+                } else if (error.code === 'auth/wrong-password') {
+                    message = 'Senha incorreta';
+                } else if (error.code === 'auth/invalid-email') {
+                    message = 'Email inválido';
+                } else if (error.code === 'auth/too-many-requests') {
+                    message = 'Muitas tentativas. Tente novamente mais tarde';
+                }
+                
+                showAlert(message, 'error');
+                btn.disabled = false;
+                btn.textContent = 'Entrar';
+            }
+        }
+
+        // REGISTRAR
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            const btn = document.getElementById('btnRegister');
+            
+            hideAlerts();
+
+            // Validar senhas
+            if (password !== passwordConfirm) {
+                showAlert('As senhas não coincidem', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('A senha deve ter no mínimo 6 caracteres', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Criando conta...';
+
+            try {
+                // Criar usuário
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                
+                // Atualizar perfil com nome
+                await userCredential.user.updateProfile({
+                    displayName: name
+                });
+
+                // Salvar admin no Firestore
+                await db.collection('admins').doc(userCredential.user.uid).set({
+                    nome: name,
+                    email: email,
+                    role: 'admin',
+                    criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                showAlert('Conta criada com sucesso!', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Erro no registro:', error);
+                
+                let message = 'Erro ao criar conta';
+                if (error.code === 'auth/email-already-in-use') {
+                    message = 'Este email já está em uso';
+                } else if (error.code === 'auth/invalid-email') {
+                    message = 'Email inválido';
+                } else if (error.code === 'auth/weak-password') {
+                    message = 'Senha muito fraca';
+                }
+                
+                showAlert(message, 'error');
+                btn.disabled = false;
+                btn.textContent = 'Criar Conta';
+            }
+        }
+
+        // ESQUECI SENHA
+        async function handleForgotPassword() {
+            const email = prompt('Digite seu email para recuperar a senha:');
+            
+            if (!email) return;
+
+            try {
+                await auth.sendPasswordResetEmail(email);
+                showAlert('Email de recuperação enviado! Verifique sua caixa de entrada.', 'success');
+            } catch (error) {
+                console.error('Erro ao enviar email:', error);
+                showAlert('Erro ao enviar email de recuperação', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
